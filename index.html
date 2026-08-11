@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Task Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h1>TaskFlow</h1>
+
+            <nav>
+                <button class="nav-item active">📋 Dashboard</button>
+                <button class="nav-item">✅ Completed</button>
+                <button class="nav-item">⏳ Pending</button>
+            </nav>
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="header">
+                <div>
+                    <h2>My Tasks</h2>
+                    <p>Manage your tasks efficiently</p>
+                </div>
+
+                <button class="add-task-btn" id="openModal">
+                    + Add Task
+                </button>
+            </header>
+
+
+            <!-- Statistics -->
+            <section class="stats">
+
+                <div class="stat-card">
+                    <h3>Total Tasks</h3>
+                    <p id="totalTasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Completed</h3>
+                    <p id="completedTasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending</h3>
+                    <p id="pendingTasks">0</p>
+                </div>
+
+            </section>
+
+
+            <!-- Search & Filter -->
+            <section class="task-controls">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search tasks..."
+                >
+
+                <select id="filterTasks">
+                    <option value="all">All Tasks</option>
+                    <option value="active">Active</option>
+                    <option value="completed">Completed</option>
+                </select>
+
+            </section>
+
+
+            <!-- Task List -->
+            <section class="task-section">
+
+                <h3>Tasks</h3>
+
+                <div id="taskList">
+
+                    <!-- Tasks will be added here using JavaScript -->
+
+                    <div class="empty-state" id="emptyState">
+                        <p>No tasks available.</p>
+                        <span>Add a new task to get started!</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Add Task Modal -->
+    <div class="modal" id="taskModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2>Add New Task</h2>
+
+                <button id="closeModal">&times;</button>
+            </div>
+
+            <form id="taskForm">
+
+                <label for="taskTitle">Task Title</label>
+
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="Enter task title"
+                    required
+                >
+
+
+                <label for="taskDescription">Description</label>
+
+                <textarea
+                    id="taskDescription"
+                    placeholder="Enter task description"
+                    rows="4"
+                ></textarea>
+
+
+                <label for="taskPriority">Priority</label>
+
+                <select id="taskPriority">
+
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+
+                </select>
+
+
+                <button type="submit" class="save-btn">
+                    Add Task
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
